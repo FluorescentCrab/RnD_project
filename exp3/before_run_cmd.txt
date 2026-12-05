@@ -1,0 +1,12 @@
+ 1947  sudo nvidia-smi -lgc 2700,2700
+ 1948  sudo cpupower frequency-set -g performance
+
+for cpu run
+CUDA_VISIBLE_DEVICES=-1 OLLAMA_LLM_LIBRARY=cpu taskset -c 2-15 ollama serve
+
+for gpu run 
+ollama serve
+
+part A: python run_task.py --models cnn tinybert --intensities mid high --devices gpu --runs 5 --results-dir res_partA
+part B : python run_task.py --models cnn tinybert --intensities mid high --devices gpu --runs 5 --ai-cores 12-15 --results-dir res_partB
+part C : python run_task.py --models cnn tinybert --intensities mid high --devices gpu --runs 5 --game-cores 0,2,4 --ai-cores 6-15 --results-dir res_partC
